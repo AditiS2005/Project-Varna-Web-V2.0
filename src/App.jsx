@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import MedicalNotice from "./components/MedicalNotice";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -111,6 +112,9 @@ export default function App() {
         onClose={() => setLegalModalDoc(null)}
         docType={legalModalDoc}
       />
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 }
