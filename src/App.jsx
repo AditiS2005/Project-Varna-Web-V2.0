@@ -1,120 +1,100 @@
-import { useState, useEffect } from "react";
-import { Analytics } from "@vercel/analytics/react";
-import MedicalNotice from "./components/MedicalNotice";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import TaglineReveal from "./components/TaglineReveal";
-import WhyVarna from "./components/WhyVarna";
-import Benefits from "./components/Benefits";
-import LesionCategories from "./components/LesionCategories";
-import HowItWorks from "./components/HowItWorks";
-import AppScreenshots from "./components/AppScreenshots";
-import Privacy from "./components/Privacy";
-import UnderTheHood from "./components/UnderTheHood";
-import FAQ from "./components/FAQ";
-import Download from "./components/Download";
-import Team from "./components/Team";
-import Footer from "./components/Footer";
-import LegalModal from "./components/LegalModal";
-import VideoModal from "./components/VideoModal";
-import NotFound from "./components/NotFound";
+import { ui, cx } from './styles/ui.js';
+import { Component, lazy, Suspense, useCallback, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
+import LaunchPage from './components/launch/LaunchPage';
+import SmoothScrolling from './components/SmoothScrolling.jsx';
+import { Brand } from './components/launch/Primitives';
+import DialogShell from './components/launch/DialogShell.jsx';
+import { useMotionPreference } from './hooks/useMotionPreference.js';
+
+const SiteDialog = lazy(() => import('./components/launch/SiteDialog'));
+
+class DialogBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    if (this.state.failed)
+      return (
+        <div className="flex flex-col items-start gap-4 p-6" role="alert">
+          <p>The dialog could not load. Reload the page to try again.</p>
+          <button
+            className={cx(ui.button, ui.secondary)}
+            type="button"
+            onClick={() => window.location.reload()}
+          >
+            Reload page
+          </button>
+          <button className={ui.button} type="button" onClick={this.props.onClose}>
+            Dismiss
+          </button>
+        </div>
+      );
+    return this.props.children;
+  }
+}
 
 export default function App() {
-  const [demoOpen, setDemoOpen] = useState(false);
-  const [legalModalDoc, setLegalModalDoc] = useState(null); // 'privacy' | 'terms' | null
-  const [is404, setIs404] = useState(false);
-
-  useEffect(() => {
-    function checkHash() {
-      if (window.location.hash === "#404") {
-        setIs404(true);
-      } else {
-        setIs404(false);
-      }
-    }
-    checkHash();
-    window.addEventListener("hashchange", checkHash);
-    return () => window.removeEventListener("hashchange", checkHash);
-  }, []);
-
-  function handleReturnHome() {
-    window.location.hash = "";
-    setIs404(false);
-  }
-
+  const reduceMotion = useMotionPreference();
+  const [dialog, setDialog] = useState(null);
+  const openDialog = useCallback((kind) => setDialog(kind), []);
+  const closeDialog = useCallback(() => setDialog(null), []);
+  const notFound =
+    typeof window !== 'undefined' &&
+    window.location.pathname !== '/' &&
+    window.location.pathname !== '/index.html';
   return (
-    <div className="min-h-screen bg-[#000000] text-[#FFFFFF] flex flex-col">
-      {/* Accessible skip to main content link */}
-      <a href="#main-content" className="skip-link">
+    <MotionConfig reducedMotion={reduceMotion ? 'always' : 'never'}>
+      <SmoothScrolling paused={dialog !== null} />
+      <a
+        href="#main-content"
+        className="fixed top-2 left-4 z-100 -translate-y-[200%] rounded-lg bg-ink px-4 py-3 text-white focus:translate-y-0"
+      >
         Skip to main content
       </a>
-
-      {/* Medical disclaimer notice banner */}
-      <MedicalNotice />
-
-      {/* Floating navigation bar */}
-      <Navbar />
-
-      {/* Main Content or Branded 404 View */}
-      {is404 ? (
-        <NotFound onReturnHome={handleReturnHome} />
-      ) : (
-        <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col focus:outline-none">
-          {/* Section 1: Hero */}
-          <Hero onOpenDemo={() => setDemoOpen(true)} />
-
-          {/* Section 2: Mandatory Tagline Reveal (Part B11) */}
-          <TaglineReveal />
-
-          {/* Section 3: Why Varna (Problem to Solution Context per CONTENT.md Section 4) */}
-          <WhyVarna />
-
-          {/* Section 4: Core Benefits (Bento hierarchy) */}
-          <Benefits />
-
-          {/* Section 4: Lesion Categories (Risk Ladder) */}
-          <LesionCategories />
-
-          {/* Section 5: How it works (Connected Timeline) */}
-          <HowItWorks />
-
-          {/* Section 6: Real App Screens Showcase */}
-          <AppScreenshots />
-
-          {/* Section 7: Private by Design */}
-          <Privacy />
-
-          {/* Section 8: Under the Hood (Technical Pipeline) */}
-          <UnderTheHood />
-
-          {/* Section 9: Frequently Asked Questions */}
-          <FAQ />
-
-          {/* Section 10: Download APK (Final Action Block) */}
-          <Download />
-
-          {/* Section 11: Team and Academic Credits */}
-          <Team />
+      {notFound ? (
+        <main
+          id="main-content"
+          className="flex min-h-dvh flex-col items-center justify-center gap-6 p-8 text-center [&>p]:max-w-copy"
+          tabIndex={-1}
+        >
+          <Brand />
+          <p className={ui.eyebrow}>Page not found</p>
+          <h1 className={ui.heading1}>A small detour.</h1>
+          <p className={cx(ui.body, 'text-muted')}>
+            This page is not here. Head back to explore Project Varna.
+          </p>
+          <a className={cx(ui.button, ui.primary)} href="/">
+            Back to Varna
+          </a>
         </main>
+      ) : (
+        <LaunchPage onOpen={openDialog} menuOpen={dialog === 'menu'} />
       )}
-
-      {/* Site Footer */}
-      <Footer
-        onOpenPrivacy={() => setLegalModalDoc("privacy")}
-        onOpenTerms={() => setLegalModalDoc("terms")}
-      />
-
-      {/* Modals */}
-      <VideoModal isOpen={demoOpen} onClose={() => setDemoOpen(false)} />
-
-      <LegalModal
-        isOpen={Boolean(legalModalDoc)}
-        onClose={() => setLegalModalDoc(null)}
-        docType={legalModalDoc}
-      />
-
-      {/* Vercel Web Analytics */}
+      {dialog && (
+        <DialogShell kind={dialog} onClose={closeDialog}>
+          <DialogBoundary onClose={closeDialog}>
+            <Suspense
+              fallback={
+                <p className={cx(ui.caption, 'p-6 text-muted')} role="status">
+                  Opening{' '}
+                  {dialog === 'menu'
+                    ? 'navigation'
+                    : dialog === 'demo'
+                      ? 'walkthrough'
+                      : 'document'}
+                  …
+                </p>
+              }
+            >
+              <SiteDialog key={dialog} kind={dialog} onClose={closeDialog} onOpen={openDialog} />
+            </Suspense>
+          </DialogBoundary>
+        </DialogShell>
+      )}
       <Analytics />
-    </div>
+    </MotionConfig>
   );
 }

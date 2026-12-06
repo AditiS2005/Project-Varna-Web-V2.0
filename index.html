@@ -1,134 +1,29 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark" />
-    <title>Project Varna: offline skin lesion screening for Android</title>
-    <meta
-      name="description"
-      content="Varna is a free Android app that screens skin lesions on your device and shows a risk level. Works offline, with no photo uploads."
-    />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/InnerLogo-Main.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/assets/logo/app-icon.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/app-icon.png" />
-
-    <!-- Open Graph / Social -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Project Varna: offline skin lesion screening for Android" />
-    <meta
-      property="og:description"
-      content="Varna is a free Android app that screens skin lesions on your device and shows a risk level. Works offline, with no photo uploads."
-    />
-    <meta property="og:image" content="/assets/logo/Banner.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Project Varna: offline skin lesion screening for Android" />
-    <meta
-      name="twitter:description"
-      content="Varna is a free Android app that screens skin lesions on your device and shows a risk level. Works offline, with no photo uploads."
-    />
-    <meta name="twitter:image" content="/assets/logo/Banner.png" />
-
-    <!-- Fonts: Geist and Geist Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <!-- varna:metadata -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/PlusJakartaSans-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-
-    <!-- AEO / Rich Snippet: FAQPage Structured Data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does Varna need internet?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Scanning, history and comparisons work offline. Signing in with an account uses an online service, and guest mode works without one."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is this a diagnosis?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Varna is a screening aid that shows a risk level. Only a dermatologist can diagnose a skin condition."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where are my photos stored?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "On your phone, in app private storage. Scans are not uploaded to the cloud."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is Varna free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. It is completely free during beta."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which phones does it run on?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Android 12 and above."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I install the APK?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Download it, allow installs from your browser or file manager when Android asks, then open the file and tap Install."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use it without an account?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Guest mode lets you scan and keep history. If you create an account later, your guest scans merge into it."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I delete my data?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. You can export your data as JSON, or erase everything permanently, including photos, from the profile screen."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does Varna look for?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It sorts a photo into 8 categories: melanoma, basal cell carcinoma, squamous cell carcinoma, actinic keratosis, melanocytic nevi, benign keratosis, dermatofibroma and vascular lesions."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is the code open source?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The source is public on GitHub."
-            }
-          }
-        ]
-      }
-    </script>
+    <link
+      rel="preload"
+      href="/fonts/CormorantGaramond-BoldItalic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="icon" type="image/png" href="/assets/logo/Icon.png" />
+    <link rel="apple-touch-icon" href="/assets/logo/app-icon.png" />
   </head>
-  <body class="bg-[#000000] text-[#FFFFFF] font-sans antialiased selection:bg-[#272727] selection:text-[#FFFFFF] min-h-screen">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -1,98 +1,92 @@
-# Project Varna: website content
+# Project Varna website content
 
-This file is the source of truth for all website copy. Do not add claims, accuracy numbers, medical promises, testimonials or features that are not written here. Anything marked `TODO` is unknown: render it as a visibly disabled or hidden element, never invent a value.
+Approved content for the rebuilt app launch page. Product facts come from the existing project brief. Do not invent accuracy figures, clinical validation, prices, testimonials, or release details. Shared content and media references are maintained in `src/data/site.js`; engineering content lives in `src/data/engineering.js`. Section-specific presentation copy is in `src/components/launch/sections/`.
 
-Copy rules from the landing page skill apply: no hyphens inside sentences, sentence case for headings and buttons, no exclamation marks, no filler words.
+## Site facts
 
----
+- Android skin lesion screening aid for risk awareness
+- Final year B.E. capstone project at R. H. Sapat COE, Nashik
+- Free forever; Android 12 and above
+- Prelaunch: the APK is coming soon
+- Primary action: Watch demo
+- Public source link is currently unavailable and hidden
+- Scanning, history, and comparisons run offline; optional authentication and care search use online services
 
-## 1. Site facts
+## Hero
 
-- Name: Project Varna
-- What it is: an Android app for skin lesion risk screening that runs fully offline
-- Status: Beta
-- Price: Free
-- Platform: Android 12 and above
-- Primary action: Download the APK
-- Source code: https://github.com/VedantKulkarni05/Project-Varna
-- Project type: Final year B.E. project
+**Eyebrow:** Offline skin screening mobile app
 
-### APK details (beta)
+**Headline:** Skin screening that stays on your phone
 
-- APK link: TODO (GitHub Release not published yet)
-- Version: TODO
-- File size: TODO
-- Minimum Android version: Android 12+
-- Current state of the Download button: disabled, labelled "Coming soon". When the GitHub Release goes live, replace it with the real link, version and size, and generate the QR code from that link.
-- Beta note: "Varna is in beta. The official APK will be published on GitHub Releases after testing."
-- Secondary button while the APK is not live: "View source on GitHub" (links to the repository).
+Screen a skin lesion photo and keep a record on your Android phone. Scans work offline, without photo uploads.
 
----
+**Action:** Watch demo
 
-## 2. Hero
+**Status:** In development · APK coming soon · Android 12+
 
-- Headline: Skin screening that stays on your phone
-- Subheadline: Varna checks a photo of a skin lesion on your device and shows a risk level with clear next steps. No internet needed for scanning. No photo is uploaded.
-- Primary button: Download APK (beta, coming soon)
-- Secondary button: Watch demo
-- Proof line: Free, offline, and open source
-- Trust chips: Works offline | 8 lesion categories | Zero cloud uploads
-- Visual: screen recording of the app (`/public/assets`)
+**Proof:** Free forever · Works offline · No uploads
 
----
+The hero shows guided capture from a development build, rather than leading with an unexplained clinical-looking result. Caption: “Take or choose a photo and add context before screening. Varna is an awareness aid, not a diagnosis.” Example results remain in the gallery with their percentage explanation.
 
-## 3. Tagline reveal (large statement, minimum two lines)
+## Why Varna
 
-Your skin photos never leave your phone.
-Scanning, history and comparisons all happen on your device.
+**Headline:** A starting point for a spot you’ve noticed.
 
----
+Keep a photo and notes, understand the app’s screening signal, and bring a record to a dermatologist. Varna supports awareness while you seek professional evaluation.
 
-## 4. Why Varna
+## Benefits
 
-- Problem: Getting a skin spot looked at can take weeks, and many people hesitate to send photos of their skin to an online service.
-- Idea: Varna gives an early, private risk check on the phone you already carry, then points you to a dermatologist when it matters.
-- Positioning: A screening aid for early awareness. It does not diagnose.
+**Headline:** What you can do with Varna
 
----
+- **Start with a better photo:** Use the guided camera or your gallery. Photo quality checks and three short questions add useful context before screening.
+- **Understand the screening signal:** Review a risk level, a breakdown across eight lesion categories, and suggested next steps.
+- **Return to your records:** Save scans and notes on your phone. Compare a baseline photo with a later scan, side by side.
+- **Find professional care:** Find dermatologists through Google Maps, search by city or zip code, and prepare for your appointment.
 
-## 5. Key features (benefit first)
+## How it works
 
-1. **Works fully offline**
-   The model runs on your device using TensorFlow Lite with a MobileNetV3 backbone. Scan anywhere, with no connection.
+1. **Describe.** Answer three short questions about the spot, its location, and any recent changes.
+2. **Capture.** Use the guided camera, mark the body zone, or choose a photo from your gallery.
+3. **Understand.** See the screening risk level, result breakdown, and suggested next steps.
+4. **Take action.** Save the scan, compare it later, or find a dermatologist near you.
 
-2. **Rejects bad photos before analysis**
-   A multilayer gatekeeper checks for skin, blur, structure and uncertain results, so unusable images are caught early instead of producing a misleading score.
+## App screens
 
-3. **8 lesion categories with a risk level**
-   Each result maps to one of 8 categories and an overall risk level, using a calibrated decision threshold and fairness aware classification.
+- **Guided capture:** Camera framing, macro zoom, and body zone selection. (`/assets/appScreenshots/ScanSkinScreen.png`)
+- **Risk awareness:** A screening result with a breakdown and suggested next steps. (`/assets/appScreenshots/ScanResult.png`)
+- **Quality checks:** A clear prompt to retake unsuitable photos. (`/assets/appScreenshots/GatekeeperRejection.png`)
+- **Find care:** Open Google Maps to find care and prepare for your visit. (`/assets/appScreenshots/FindDermatsNearMe.png`)
+- **Your data controls:** Profile, export, and local data management. (`/assets/appScreenshots/ProfileScreen.png`)
 
-4. **Track change over time**
-   Compare a baseline scan with a current scan side by side to see how a spot has changed.
+The gallery shows all five screen selectors, previous/next controls, and a screen count. The selected description stays visible on mobile. Result percentages are explained next to the example. Screens illustrate a development build and do not establish clinical accuracy. Dashboard and history images with conflicting risk labels are not featured until updated.
 
-5. **A symptom check before every scan**
-   Three quick questions (body zone, how long, recent changes) are saved with the photo.
+Before the care screenshot, distinguish **Available now · External search** (“Nearby care and city or zip code searches open Google Maps.”) from **Planned · Not available yet** (“Direct in-app booking and provider API integrations shown in the screenshot are Stage II plans, not available in the current development build.”). Keep this distinction explicit until the screenshot is replaced and the functionality is verified.
 
-6. **Find a dermatologist**
-   One tap GPS search through Google Maps, a city or zip code option, specialty filters, links to accredited registries, and a checklist for preparing your visit.
+## Tagline
 
-### Secondary capabilities (small list, optional)
+A record to come back to.
 
-- Camera with torch and 1x or 2x macro zoom
-- Body map to mark where the lesion is (front and back)
-- Gallery upload as a fallback
-- Scan history with filters for risk level, body site and search
-- Editable notes on each scan
-- Daily streak on the dashboard
+A conversation to take forward.
 
----
+## Privacy
 
-## 6. Lesion categories
+**Headline:** What stays on your phone
 
-Varna classifies a scan into one of 8 categories.
+- **No scan uploads:** Your lesion photos are processed on your phone.
+- **Stored on your device:** Photos stay in app private storage. Scan history and notes use a local database.
+- **Yours to export or delete:** Export your records as JSON or permanently erase scans, photos, and notes.
+- **An account is optional:** Guest mode supports offline scanning and history. Guest scans merge if you create an account later.
+
+Clerk handles optional account authentication. Data remains separate between accounts. Website analytics are described separately in the privacy policy. Fonts are served directly with the website.
+
+## Lesion categories
+
+**Headline:** What the labels mean
+
+Category and risk labels describe the model’s output. A confidence percentage is not a measure of clinical accuracy. All eight categories remain available inside “Explore the eight categories”, collapsed by default. The tier cards use neutral backgrounds and informational or warning icons, without approval checkmarks.
 
 | Category | Code | Risk level |
-|---|---|---|
+| --- | --- | --- |
 | Melanoma | MEL | Critical |
 | Basal cell carcinoma | BCC | High |
 | Squamous cell carcinoma | SCC | High |
@@ -102,136 +96,119 @@ Varna classifies a scan into one of 8 categories.
 | Dermatofibroma | DF | Benign |
 | Vascular lesions | VASC | Benign |
 
-Note under the table: "The risk level is a screening signal, not a diagnosis. Only a dermatologist can confirm what a lesion is."
+The risk level is a screening signal, not a diagnosis. Only a dermatologist can confirm what a lesion is. Varna cannot confirm or rule out skin cancer.
 
----
+## Under the hood
 
-## 7. How it works (4 steps)
+**Headline:** From photo to result. One local pipeline.
 
-1. **Describe your symptoms.** Answer three short questions about the area.
-2. **Scan the lesion.** Use the camera, mark the body zone, or pick a photo from your gallery.
-3. **See your risk level.** The result shows a risk breakdown, a confidence score and suggested next steps.
-4. **Take action.** Save the scan, compare it later, or find a dermatologist near you.
+A photo passes through quality checks and on device inference before it becomes a local record.
 
----
+Capture (Camera or gallery) → Check (Photo quality gatekeeper) → Screen (On device model) → Review (Result check and risk level) → Keep (Local storage)
 
-## 8. Privacy
+Each stage is selectable and explains its role. Mobile uses a compact stepper; “Technical details” is collapsed by default. Technologies are grouped by responsibility: the app (React Native, Expo, TypeScript, Vision Camera), screening engine (TensorFlow Lite, MobileNetV3), records (SQLite), and optional online sign in (Clerk).
 
-- Section headline: Private by design
-- Intro: Varna keeps everything on your phone unless you decide otherwise.
-- Points:
-  - Zero cloud uploads for scans
-  - Photos are stored in app private storage
-  - Scan history is saved in a local database on your device
-  - Export your data as a JSON file at any time
-  - Delete everything permanently, including photos
-  - Guest mode lets you scan without an account, and your scans merge into your account if you sign up later
-  - Data stays separate between accounts on the same device
+Provide measured evaluation methods and device benchmarks before adding performance, calibration, fairness, or accuracy claims.
 
----
+## Team
 
-## 9. App screens to show (from the recording)
+**Headline:** Meet the people behind Varna.
 
-Onboarding, dashboard, symptom checker, scan with body map, result, history, compare scans, find a dermatologist, profile and privacy.
+- Vedant Kulkarni · https://github.com/VedantKulkarni05 · https://www.linkedin.com/in/vedantkulkarni5/
+- Aditi Gite · https://github.com/AditiS2005
+- Aniket Kothawade · https://github.com/Aniket-515
+- Yogeshwar Kumbhar · https://github.com/yogeshwar0303
 
-Use only frames from the real recording or the supplied screenshots.
+Unconfirmed roles, guide names, portraits, and missing profile links are omitted.
 
----
+## FAQ
 
-## 10. Under the hood (for judges and recruiters)
+### Does Varna need internet?
 
-- Tech stack: React Native, Expo, TypeScript, TensorFlow Lite, MobileNetV3, SQLite, Clerk, Vision Camera
-- Pipeline in one line: Camera, gatekeeper checks, on device model, result check, risk result, local storage
-- Sign in: Clerk handles account creation with email code verification
-- Open source: the full code is on GitHub (https://github.com/VedantKulkarni05/Project-Varna)
+Scanning, history, and comparisons work offline. Signing in uses an online service. Guest mode works without an account.
 
----
+### Is this a diagnosis?
 
-## 11. Download section
+No. Varna is a screening aid for risk awareness. It cannot confirm or rule out skin cancer. Only a dermatologist can diagnose a skin condition.
 
-- Headline: Get Varna for Android
-- Status line: Beta. Free. Android 12 or above.
-- Button: Download APK (disabled, "Coming soon" until the release is live)
-- Details row: Version TODO | Size TODO | Android 12+
-- QR code: TODO (generate from the GitHub Release link once published)
-- Install steps (to show once the APK is live):
-  1. Download the APK on your Android phone.
-  2. Allow "Install unknown apps" for your browser or file manager when asked.
-  3. Open the file and tap Install.
-- Safety note: "Android may show a warning because the app is installed outside the Play Store. The source code is public so you can check it."
-- Fallback while not live: "View source on GitHub"
+### Where are my photos stored?
 
----
-
-## 12. FAQ
-
-**Does Varna need internet?**
-Scanning, history and comparisons work offline. Signing in with an account uses an online service, and guest mode works without one.
-
-**Is this a diagnosis?**
-No. Varna is a screening aid that shows a risk level. Only a dermatologist can diagnose a skin condition.
-
-**Where are my photos stored?**
 On your phone, in app private storage. Scans are not uploaded to the cloud.
 
-**Is Varna free?**
-Yes. It is completely free during beta.
+### Is Varna free?
 
-**Which phones does it run on?**
+Yes. Varna is free and will always stay free.
+
+### Which phones does it run on?
+
 Android 12 and above.
 
-**How do I install the APK?**
-Download it, allow installs from your browser or file manager when Android asks, then open the file and tap Install.
+### How do I install the APK?
 
-**Can I use it without an account?**
-Yes. Guest mode lets you scan and keep history. If you create an account later, your guest scans merge into it.
+The beta APK is coming soon. Download details and installation instructions will appear here when the release is available.
 
-**Can I delete my data?**
-Yes. You can export your data as JSON, or erase everything permanently, including photos, from the profile screen.
+### Can I use it without an account?
 
-**What does Varna look for?**
-It sorts a photo into 8 categories: melanoma, basal cell carcinoma, squamous cell carcinoma, actinic keratosis, melanocytic nevi, benign keratosis, dermatofibroma and vascular lesions.
+Yes. Guest mode lets you scan and keep history. If you create an account later, your guest scans merge into it. Records stay separate between accounts on the same device.
 
-**Is the code open source?**
-Yes. The source is public on GitHub.
+### Can I delete my data?
 
----
+Yes. Export your records as JSON or permanently erase scans, photos, and notes from the profile screen.
 
-## 13. Medical disclaimer (visible banner and in the footer)
+### What does Varna look for?
 
-Varna is a screening aid and not a substitute for professional medical diagnosis. It cannot confirm or rule out skin cancer. If you notice a new, changing or worrying spot, see a dermatologist.
+It sorts a photo into eight categories: melanoma, basal cell carcinoma, squamous cell carcinoma, actinic keratosis, melanocytic nevi, benign keratosis, dermatofibroma, and vascular lesions.
 
----
+### Where can I find the source code?
 
-## 14. Team and credits
+The public source link is currently unavailable. It will appear on this page when access is available.
 
-Final year B.E. Project
+## Download
 
-- Aditi Gite: LinkedIn TODO
-- Aniket Kothawade: LinkedIn TODO
-- Vedant Kulkarni: https://www.linkedin.com/in/vedantkulkarni5/
-- Yogeshwar Kumbhar: LinkedIn TODO
+**Headline:** Varna is on its way.
 
-Project guide: Prof. S. A. Shinde (confirm before publishing)
-College: R. H. Sapat COE, Nashik
+Free forever. No account needed to scan. The Android APK is coming soon. Status: In development.
 
-Source code: https://github.com/VedantKulkarni05/Project-Varna
+Keep download instructions hidden until a release has an HTTPS URL, version, and size. The current action remains Watch demo. Do not invent a release date.
 
----
+## Privacy policy
 
-## 15. Footer
+### Photos and screening
 
-- Logo and one line: Offline skin screening for Android
-- Links: Features, How it works, Privacy, FAQ, Download
-- External: GitHub repository, LinkedIn, Medium (https://vedant-kulkarni.medium.com/), Portfolio (https://vedantkulkarni.vercel.app/)
-- Legal: Privacy policy, Terms (pages must exist and be linked)
-- Disclaimer line repeated: Varna is a screening aid, not a diagnosis.
+Varna processes lesion photos on your Android phone using TensorFlow Lite. Photos and symptom records are stored in app private storage. Lesion images are not uploaded for screening.
 
----
+### Optional accounts
 
-## 16. SEO
+Guest mode works without registration. If you create an account, Clerk handles authentication using your name and email address. Signing in requires an internet connection; your scans remain on your device.
 
-- Title: Project Varna: offline skin lesion screening for Android
-- Meta description: Varna is a free Android app that screens skin lesions on your device and shows a risk level. Works offline, with no photo uploads.
-- Index: yes (evergreen project page)
-- Add FAQ in plain question and answer form (FAQ schema is fine)
+### Your records
+
+Scan history and notes are stored locally with SQLite. Export records as JSON or permanently erase scans, photos, and notes from the profile screen. Records stay separate between accounts on the same device.
+
+### This website
+
+This website uses Vercel Web Analytics to understand page visits and serves its fonts directly with the website. Website analytics are separate from the Android app’s local photo processing. External links and services have their own privacy policies.
+
+## Terms of service
+
+### Project and beta status
+
+Project Varna is a final year Bachelor of Engineering capstone project at R. H. Sapat COE, Nashik. It is free and will always stay free. The beta APK is not yet available from this website.
+
+### Screening limitations
+
+Varna is a screening aid intended for risk awareness. It is not a substitute for professional medical diagnosis and cannot confirm or rule out skin cancer or any dermatological condition.
+
+### Professional evaluation
+
+Do not delay professional evaluation because of an app result. If you notice a new, changing, or worrying spot, consult a dermatologist. Product screenshots illustrate a development build and do not establish clinical accuracy.
+
+## SEO
+
+Evergreen project page: index.
+
+**Title:** Project Varna: offline skin lesion screening for Android
+
+**Description:** Varna screens skin lesion photos on your Android phone and shows a risk level. Scanning works offline, with no photo uploads. Free forever.
+
+FAQ structured data is generated from the same answers as the interface. Set the final HTTPS origin in `site.domain` to enable canonical and absolute social image URLs.

@@ -1,269 +1,61 @@
-@import "tailwindcss";
+@import 'tailwindcss' source(none);
+@import 'lenis/dist/lenis.css';
+@import './styles/fonts.css';
+@import './styles/theme.css';
 
-@theme {
-  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", monospace;
+/* Scan application code only; documentation must not inflate the stylesheet. */
+@source './App.jsx';
+@source './components';
+@source './styles/ui.js';
 
-  /* Custom cubic-bezier matching Part B7 */
-  --ease-custom: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
+/* Document defaults only. All component styling uses Tailwind utilities. */
 @layer base {
-  * {
-    border-color: #272727;
-  }
-
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    @apply scroll-auto scroll-pt-28 bg-white font-sans text-ink;
+    font-synthesis: none;
   }
-
   body {
-    background-color: #000000;
-    color: #FFFFFF;
-    font-family: var(--font-sans);
-    margin: 0;
-    padding: 0;
-    overflow-x: clip;
-    -webkit-overflow-scrolling: touch;
+    @apply min-w-0;
   }
-
+  button,
+  a,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  a {
+    @apply touch-manipulation;
+  }
+  button,
+  summary {
+    @apply cursor-pointer;
+  }
+  button:disabled {
+    @apply cursor-not-allowed;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
+  p {
+    @apply text-pretty;
+  }
+  svg {
+    @apply shrink-0;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-teal;
+  }
+  ::selection {
+    @apply bg-selection text-selection-ink;
+  }
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
     }
-  }
-
-  /* Text wrap rules per B1 */
-  h1, h2, h3, h4, h5, h6 {
-    text-wrap: balance;
-  }
-
-  p, li, span, blockquote {
-    text-wrap: pretty;
-  }
-}
-
-/* Part B1 Named Text Styles */
-.heading-1 {
-  font-size: 3.75rem; /* text-6xl (60px) */
-  line-height: 1;     /* 60px */
-  font-weight: 600;
-  text-wrap: balance;
-}
-
-@media (max-width: 640px) {
-  .heading-1 {
-    font-size: 2.5rem; /* 40px on mobile */
-    line-height: 2.75rem;
-  }
-}
-
-.heading-2 {
-  font-size: 3rem;    /* text-5xl (48px) */
-  line-height: 1;     /* 48px */
-  font-weight: 600;
-  text-wrap: balance;
-}
-
-@media (max-width: 640px) {
-  .heading-2 {
-    font-size: 2rem;
-    line-height: 2.25rem;
-  }
-}
-
-.heading-3 {
-  font-size: 2.25rem; /* text-4xl (36px) */
-  line-height: 2.5rem; /* 40px */
-  font-weight: 600;
-  text-wrap: balance;
-}
-
-.heading-4 {
-  font-size: 1.875rem; /* text-3xl (30px) */
-  line-height: 2.25rem; /* 36px */
-  font-weight: 600;
-  text-wrap: balance;
-}
-
-.heading-5 {
-  font-size: 1.5rem;   /* text-2xl (24px) */
-  line-height: 2rem;    /* 32px */
-  font-weight: 600;
-  text-wrap: balance;
-}
-
-.heading-6 {
-  font-size: 1.25rem;  /* text-xl (20px) */
-  line-height: 1.75rem; /* 28px */
-  font-weight: 600;
-  text-wrap: balance;
-}
-
-.title-1 {
-  font-size: 1.25rem;  /* text-xl (20px) */
-  line-height: 1.75rem; /* 28px */
-  font-weight: 500;
-}
-
-.title-2 {
-  font-size: 1.125rem; /* text-lg (18px) */
-  line-height: 1.75rem; /* 28px */
-  font-weight: 500;
-}
-
-.title-3 {
-  font-size: 1rem;     /* text-base (16px) */
-  line-height: 1.5rem;  /* 24px */
-  font-weight: 500;
-}
-
-.title-4 {
-  font-size: 0.875rem; /* text-sm (14px) */
-  line-height: 1.25rem; /* 20px */
-  font-weight: 500;
-}
-
-.title-5 {
-  font-size: 0.75rem;  /* text-xs (12px) */
-  line-height: 1rem;    /* 16px */
-  font-weight: 500;
-}
-
-.body-1 {
-  font-size: 1rem;     /* text-base (16px) */
-  line-height: 1.5rem;  /* 24px */
-  font-weight: 600;
-}
-
-.body-2 {
-  font-size: 1rem;     /* text-base (16px) */
-  line-height: 1.5rem;  /* 24px */
-  font-weight: 500;
-}
-
-.body-3 {
-  font-size: 1rem;     /* text-base (16px) */
-  line-height: 1.5rem;  /* 24px */
-  font-weight: 400;
-}
-
-.body-4 {
-  font-size: 0.875rem; /* text-sm (14px) */
-  line-height: 1.25rem; /* 20px */
-  font-weight: 600;
-}
-
-.body-5 {
-  font-size: 0.875rem; /* text-sm (14px) */
-  line-height: 1.25rem; /* 20px */
-  font-weight: 500;
-}
-
-.body-6 {
-  font-size: 0.875rem; /* text-sm (14px) */
-  line-height: 1.25rem; /* 20px */
-  font-weight: 400;
-}
-
-.button-lg {
-  font-size: 1.125rem; /* text-lg (18px) */
-  line-height: 1.75rem; /* 28px */
-  font-weight: 600;
-}
-
-.button-md {
-  font-size: 1rem;     /* text-base (16px) */
-  line-height: 1.5rem;  /* 24px */
-  font-weight: 600;
-}
-
-.button-sm {
-  font-size: 0.875rem; /* text-sm (14px) */
-  line-height: 1.25rem; /* 20px */
-  font-weight: 600;
-}
-
-.button-xsm {
-  font-size: 0.75rem;  /* text-xs (12px) */
-  line-height: 1rem;    /* 16px */
-  font-weight: 600;
-}
-
-.caption-1 {
-  font-size: 0.875rem; /* text-sm (14px) */
-  line-height: 1.25rem; /* 20px */
-  font-weight: 500;
-}
-
-.caption-2 {
-  font-size: 0.875rem; /* text-sm (14px) */
-  line-height: 1.25rem; /* 20px */
-  font-weight: 400;
-}
-
-.caption-3 {
-  font-size: 0.75rem;  /* text-xs (12px) */
-  line-height: 1rem;    /* 16px */
-  font-weight: 600;
-}
-
-.caption-4 {
-  font-size: 0.75rem;  /* text-xs (12px) */
-  line-height: 1rem;    /* 16px */
-  font-weight: 500;
-}
-
-.caption-5 {
-  font-size: 0.75rem;  /* text-xs (12px) */
-  line-height: 1rem;    /* 16px */
-  font-weight: 400;
-}
-
-/* Part B5 Hero heading gradient */
-.hero-gradient-text {
-  background: linear-gradient(to right, #FFFFFF 0%, #9B9B9B 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Accessibility: Skip to Content */
-.skip-link {
-  position: absolute;
-  top: -9999px;
-  left: 1rem;
-  z-index: 100;
-  padding: 0.5rem 1rem;
-  background-color: #181818;
-  color: #FFFFFF;
-  border: 1px solid #272727;
-  border-radius: 0.5rem;
-}
-.skip-link:focus {
-  top: 1rem;
-}
-
-/* FAQ Answer Opacity + TranslateY Animation (Rule B7: zero height animation) */
-@keyframes faqAnswerIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.faq-answer-anim {
-  animation: faqAnswerIn 250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .faq-answer-anim {
-    animation: none;
-    opacity: 1;
-    transform: none;
   }
 }
